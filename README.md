@@ -1,8 +1,10 @@
 # APL121 — Tuguldur
-Алгоритм ба программчлалын хэл хичээлийн даалгаврууд.
+Algoritm ba programmchlaliin hel hicheeliin daalgavruud.
 
-## Программууд
-- hello.c — анхны C программ (1-р долоо хоног)
+## Programmuud
+- hello.c — anhnii C programm (1-r doloo honog)
+- bd1/ — Bie daalt #1, Code Quest: Sedev #20 "Uvliin tulsh" (Flowgorithm + C)
+- bd2/ — Bie daalt #2: Sedev #9 "Golch dun" → Oyutnii dungiin sistem (struct, fail, C)
 
-## Хөрвүүлэх
-`gcc hello.c -o hello` гэж хөрвүүлээд `./hello` гэж ажиллуулна.
+## Hurvuuleh
+`gcc hello.c -o hello` gej hurvuulj `./hello` gej ajilluulna.
