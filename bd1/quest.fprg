@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="Uvliin tulsh"/>
+        <attribute name="authors" value="Tuguldur"/>
+        <attribute name="about" value="APL121 Bie daalt 1 - Code Quest - Sedev 20: Uvliin tulsh"/>
+        <attribute name="saved" value="2026-10-28 08:30:00 PM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="dayName" type="String" array="True" size="7"/>
+            <declare name="temp" type="Integer" array="True" size="7"/>
+            <declare name="level" type="String" array="True" size="7"/>
+            <declare name="bags" type="Real" array="True" size="7"/>
+            <declare name="cost" type="Real" array="True" size="7"/>
+            <declare name="price, walls, i, maxDay" type="Integer" array="False" size=""/>
+            <declare name="coef, baseBags, totalBags, totalCost, monthCost" type="Real" array="False" size=""/>
+            <assign variable="dayName[0]" expression="&quot;Davaa&quot;"/>
+            <assign variable="dayName[1]" expression="&quot;Myagmar&quot;"/>
+            <assign variable="dayName[2]" expression="&quot;Lkhagva&quot;"/>
+            <assign variable="dayName[3]" expression="&quot;Purev&quot;"/>
+            <assign variable="dayName[4]" expression="&quot;Baasan&quot;"/>
+            <assign variable="dayName[5]" expression="&quot;Byamba&quot;"/>
+            <assign variable="dayName[6]" expression="&quot;Nyam&quot;"/>
+            <assign variable="totalBags" expression="0"/>
+            <assign variable="totalCost" expression="0"/>
+            <output expression="&quot;=== Uvliin tulsh: 7 honogiin zardal ===&quot;" newline="True"/>
+            <comment text="Oroltiin shalgalt: une 1000-20000 hoorond"/>
+            <do expression="price &lt; 1000 || price &gt; 20000">
+                <output expression="&quot;Neg shuudai tulshnii une (1000-20000 tugrug): &quot;" newline="False"/>
+                <input variable="price"/>
+            </do>
+            <comment text="Oroltiin shalgalt: zovhon 4, 5, 6, 8 hana"/>
+            <do expression="walls != 4 &amp;&amp; walls != 5 &amp;&amp; walls != 6 &amp;&amp; walls != 8">
+                <output expression="&quot;Geriin haniin too (4, 5, 6, 8): &quot;" newline="False"/>
+                <input variable="walls"/>
+            </do>
+            <comment text="Geriin hemjeenii koeffitsient (else-if shat)"/>
+            <if expression="walls == 4">
+                <then>
+                    <assign variable="coef" expression="0.8"/>
+                </then>
+                <else>
+                    <if expression="walls == 5">
+                        <then>
+                            <assign variable="coef" expression="1.0"/>
+                        </then>
+                        <else>
+                            <if expression="walls == 6">
+                                <then>
+                                    <assign variable="coef" expression="1.2"/>
+                                </then>
+                                <else>
+                                    <assign variable="coef" expression="1.5"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <for variable="i" start="0" end="6" direction="inc" step="1">
+                <do expression="temp[i] &lt; -50 || temp[i] &gt; 15">
+                    <output expression="dayName[i] &amp; &quot; garigiin hem (-50..15 C): &quot;" newline="False"/>
+                    <input variable="temp[i]"/>
+                </do>
+                <comment text="Hergleenii tuvshin hemees hamaarna (else-if shat)"/>
+                <if expression="temp[i] &gt;= 0">
+                    <then>
+                        <assign variable="level[i]" expression="&quot;Baga&quot;"/>
+                        <assign variable="baseBags" expression="0.5"/>
+                    </then>
+                    <else>
+                        <if expression="temp[i] &gt;= -10">
+                            <then>
+                                <assign variable="level[i]" expression="&quot;Dund&quot;"/>
+                                <assign variable="baseBags" expression="1.0"/>
+                            </then>
+                            <else>
+                                <if expression="temp[i] &gt;= -20">
+                                    <then>
+                                        <assign variable="level[i]" expression="&quot;Ikh&quot;"/>
+                                        <assign variable="baseBags" expression="1.5"/>
+                                    </then>
+                                    <else>
+                                        <if expression="temp[i] &gt;= -30">
+                                            <then>
+                                                <assign variable="level[i]" expression="&quot;Mash ikh&quot;"/>
+                                                <assign variable="baseBags" expression="2.0"/>
+                                            </then>
+                                            <else>
+                                                <assign variable="level[i]" expression="&quot;Ontsgoi&quot;"/>
+                                                <assign variable="baseBags" expression="2.5"/>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+                <assign variable="bags[i]" expression="baseBags * coef"/>
+                <assign variable="cost[i]" expression="bags[i] * price"/>
+                <assign variable="totalBags" expression="totalBags + bags[i]"/>
+                <assign variable="totalCost" expression="totalCost + cost[i]"/>
+            </for>
+            <comment text="7 honogiin husnegt"/>
+            <output expression="&quot;Odor | Hem | Tuvshin | Shuudai | Zardal&quot;" newline="True"/>
+            <output expression="&quot;---------------------------------------------------&quot;" newline="True"/>
+            <for variable="i" start="0" end="6" direction="inc" step="1">
+                <output expression="dayName[i] &amp; &quot; | &quot; &amp; temp[i] &amp; &quot; | &quot; &amp; level[i] &amp; &quot; | &quot; &amp; ToFixed(bags[i], 2) &amp; &quot; | &quot; &amp; ToFixed(cost[i], 2)" newline="True"/>
+            </for>
+            <output expression="&quot;---------------------------------------------------&quot;" newline="True"/>
+            <assign variable="monthCost" expression="totalCost / 7 * 30"/>
+            <output expression="&quot;7 honogiin niit shuudai: &quot; &amp; ToFixed(totalBags, 2)" newline="True"/>
+            <output expression="&quot;7 honogiin niit zardal: &quot; &amp; ToFixed(totalCost, 2) &amp; &quot; tugrug&quot;" newline="True"/>
+            <output expression="&quot;Sariin (30 hon) barimjaa zardal: &quot; &amp; ToFixed(monthCost, 2) &amp; &quot; tugrug&quot;" newline="True"/>
+            <comment text="Hailt: hamgiin ikh zartsuulsan odor (ded algoritm)"/>
+            <assign variable="maxDay" expression="FindMaxDay(cost, 7)"/>
+            <output expression="&quot;Hamgiin ikh zartsuulsan odor: &quot; &amp; dayName[maxDay] &amp; &quot; (&quot; &amp; temp[maxDay] &amp; &quot; C, &quot; &amp; ToFixed(cost[maxDay], 2) &amp; &quot; tugrug)&quot;" newline="True"/>
+            <call expression="PrintAdvice(totalBags)"/>
+        </body>
+    </function>
+    <function name="FindMaxDay" type="Integer" variable="idx">
+        <parameters>
+            <parameter name="costs" type="Real" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="idx, j" type="Integer" array="False" size=""/>
+            <assign variable="idx" expression="0"/>
+            <for variable="j" start="1" end="n - 1" direction="inc" step="1">
+                <if expression="costs[j] &gt; costs[idx]">
+                    <then>
+                        <assign variable="idx" expression="j"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+    <function name="PrintAdvice" type="None" variable="">
+        <parameters>
+            <parameter name="totalBags" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <if expression="totalBags &gt;= 12">
+                <then>
+                    <output expression="&quot;Zovlomj: Tulsh mash ikh zartsuulj baina. Geriin bureesee nemj, haalga tsonhnii zavsriig bituulerei.&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="totalBags &gt;= 7">
+                        <then>
+                            <output expression="&quot;Zovlomj: Dundaj hereglee. Tulshee boonoor avbal ulam hemnelttei.&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <output expression="&quot;Zovlomj: Hereglee baga baina. Odoogiin dadlaa hadgalaarai.&quot;" newline="True"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
