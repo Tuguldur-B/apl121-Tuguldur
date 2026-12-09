@@ -1,0 +1,141 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="Oyutnii dungiin sistem"/>
+        <attribute name="authors" value="B.Tuguldur"/>
+        <attribute name="about" value="APL121 Bie daalt 2: undsen tses ba golchoor eremblekh, ID-aar haih algoritm. Flowgorithm-d struct baihgui tul ID, golchiig tusdaa massivaar durslev."/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="ids" type="String" array="True" size="100"/>
+            <declare name="gpas" type="Real" array="True" size="100"/>
+            <declare name="n, choice, idx" type="Integer" array="False" size=""/>
+            <declare name="key" type="String" array="False" size=""/>
+            <assign variable="n" expression="0"/>
+            <do expression="choice != 0">
+                <output expression="&quot;1. Oyutan nemeh  2. Buh oyutniig harah  3. ID-aar haih  4. Golchoor eremblekh  0. Garah&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice == 1">
+                    <then>
+                        <if expression="n &lt; 100">
+                            <then>
+                                <output expression="&quot;ID:&quot;" newline="True"/>
+                                <input variable="key"/>
+                                <assign variable="ids[n]" expression="key"/>
+                                <output expression="&quot;Golch (0-4):&quot;" newline="True"/>
+                                <input variable="gpas[n]"/>
+                                <assign variable="n" expression="n + 1"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Burtgel duursen&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else>
+                        <if expression="choice == 2">
+                            <then>
+                                <call expression="PrintAll(ids, gpas, n)"/>
+                            </then>
+                            <else>
+                                <if expression="choice == 3">
+                                    <then>
+                                        <output expression="&quot;Haih ID:&quot;" newline="True"/>
+                                        <input variable="key"/>
+                                        <assign variable="idx" expression="FindById(ids, n, key)"/>
+                                        <if expression="idx == -1">
+                                            <then>
+                                                <output expression="&quot;Oldsongui&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <output expression="ids[idx] &amp; &quot;  golch: &quot; &amp; gpas[idx]" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="choice == 4">
+                                            <then>
+                                                <call expression="SortByGpa(ids, gpas, n)"/>
+                                                <call expression="PrintAll(ids, gpas, n)"/>
+                                            </then>
+                                            <else>
+                                                <if expression="choice != 0">
+                                                    <then>
+                                                        <output expression="&quot;Buruu songolt&quot;" newline="True"/>
+                                                    </then>
+                                                    <else/>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </do>
+            <output expression="&quot;Bayartai!&quot;" newline="True"/>
+        </body>
+    </function>
+    <function name="FindById" type="Integer" variable="result">
+        <parameters>
+            <parameter name="ids" type="String" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+            <parameter name="key" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="result, i" type="Integer" array="False" size=""/>
+            <assign variable="result" expression="-1"/>
+            <assign variable="i" expression="0"/>
+            <while expression="i &lt; n and result == -1">
+                <if expression="ids[i] == key">
+                    <then>
+                        <assign variable="result" expression="i"/>
+                    </then>
+                    <else/>
+                </if>
+                <assign variable="i" expression="i + 1"/>
+            </while>
+        </body>
+    </function>
+    <function name="PrintAll" type="None" variable="">
+        <parameters>
+            <parameter name="ids" type="String" array="True"/>
+            <parameter name="gpas" type="Real" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <for variable="i" start="0" end="n - 1" direction="inc" step="1">
+                <output expression="ids[i] &amp; &quot;  &quot; &amp; gpas[i]" newline="True"/>
+            </for>
+        </body>
+    </function>
+    <function name="SortByGpa" type="None" variable="">
+        <parameters>
+            <parameter name="ids" type="String" array="True"/>
+            <parameter name="gpas" type="Real" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i, j" type="Integer" array="False" size=""/>
+            <declare name="tg" type="Real" array="False" size=""/>
+            <declare name="ts" type="String" array="False" size=""/>
+            <for variable="i" start="0" end="n - 2" direction="inc" step="1">
+                <for variable="j" start="0" end="n - 2 - i" direction="inc" step="1">
+                    <if expression="gpas[j] &lt; gpas[j + 1]">
+                        <then>
+                            <assign variable="tg" expression="gpas[j]"/>
+                            <assign variable="gpas[j]" expression="gpas[j + 1]"/>
+                            <assign variable="gpas[j + 1]" expression="tg"/>
+                            <assign variable="ts" expression="ids[j]"/>
+                            <assign variable="ids[j]" expression="ids[j + 1]"/>
+                            <assign variable="ids[j + 1]" expression="ts"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </for>
+        </body>
+    </function>
+</flowgorithm>
