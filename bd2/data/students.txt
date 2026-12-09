@@ -1,0 +1,5 @@
+B26FA1001|Bat-Erdene Dorj|3|Algoritm|3|92.0|Matematik|3|85.5|Angli hel|2|78.0|
+B26FA1002|Saruul Ganbold|3|Algoritm|3|97.0|Matematik|3|94.0|Angli hel|2|90.0|
+B26FA1003|Temuulen Bold|2|Algoritm|3|65.0|Matematik|3|72.0|
+B26FA1004|Nomin Erdene|3|Algoritm|3|88.0|Matematik|3|81.0|Biznesiin undes|3|95.0|
+B26FA1005|Enkhjin Bat|2|Algoritm|3|55.0|Matematik|3|61.0|
